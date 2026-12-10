@@ -5,7 +5,7 @@ A tiny tray app that lowers RAM usage when you need it most. It frees memory by 
 
 Built for PCs with less than 16 GB of RAM, where background apps eat up memory.
 
-<img src="docs/panel.png" width="292" alt="FreeRam tray panel showing 26% memory in use, a Free up RAM button and the Auto-clean switch" />
+<img src="docs/panel.png" width="284" alt="FreeRam tray panel showing 26% memory in use, a Free up RAM button and the Auto-clean switch" />
 
 ## Installation
 1. Download `FreeRam.exe` from the [latest release](https://github.com/shanuflash/freeram/releases/latest).
