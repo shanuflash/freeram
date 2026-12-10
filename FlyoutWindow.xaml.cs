@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public partial class FlyoutWindow : Window
     {

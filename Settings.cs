@@ -1,7 +1,7 @@
 using System.IO;
 using System.Text.Json;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public class Settings
     {

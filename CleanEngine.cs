@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public record MemorySnapshot(uint LoadPercent, ulong TotalBytes, ulong AvailBytes)
     {

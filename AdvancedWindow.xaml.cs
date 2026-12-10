@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public partial class AdvancedWindow : Window
     {

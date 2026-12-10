@@ -4,7 +4,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Xml.Linq;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public static class StartupTask
     {

@@ -1,11 +1,11 @@
 using System.Threading;
 using System.Windows;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public partial class App : Application
     {
-        private const string MutexName = "Global\\FreeRam2_SingleInstance";
+        private const string MutexName = "Global\\FreeRam_SingleInstance";
 
         private static Mutex? _mutex;
         private TrayApp? _tray;

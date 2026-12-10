@@ -4,7 +4,7 @@ using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 using Drawing = System.Drawing;
 
-namespace FreeRam2
+namespace FreeRam
 {
     public class TrayApp
     {
