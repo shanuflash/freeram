@@ -3,7 +3,7 @@
 
 A tiny tray app that lowers RAM usage when you need it most. It frees memory by trimming background processes and always leaves your active window alone (the game you're playing, the video you're editing).
 
-Built for PCs with less than 16 GB of RAM, where background apps eat up memory.
+Most useful on PCs with 8 GB of RAM or less, where background apps fill memory fast.
 
 <img src="docs/panel.png" width="284" alt="FreeRam tray panel showing 26% memory in use, a Free up RAM button and the Auto-clean switch" />
 
