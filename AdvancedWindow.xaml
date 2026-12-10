@@ -1,0 +1,158 @@
+<Window x:Class="FreeRam2.AdvancedWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FreeRam — Advanced"
+        Width="300"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        Foreground="{StaticResource TextBrush}"
+        Deactivated="Window_Deactivated"
+        KeyDown="Window_KeyDown"
+        SizeChanged="Window_SizeChanged"
+        ContentRendered="Window_ContentRendered">
+    <Border Background="{StaticResource BgBrush}"
+            BorderBrush="{StaticResource LineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="16"
+            Margin="8">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+        <StackPanel>
+
+            <!-- Header -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Style="{StaticResource SmallIconButton}"
+                        ToolTip="Back" AutomationProperties.Name="Back"
+                        Click="Back_Click">
+                    <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE72B;"
+                               FontSize="14" Foreground="#A0A0B2"/>
+                </Button>
+                <TextBlock Grid.Column="1" Text="Advanced" FontSize="15" FontWeight="SemiBold"
+                           Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Presets -->
+            <TextBlock Text="Clean when memory reaches" FontSize="13" FontWeight="Medium"
+                       Margin="0,14,0,0"/>
+            <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <RadioButton x:Name="GentleRadio" Grid.Column="0" GroupName="Preset" Tag="Gentle"
+                             Style="{StaticResource SegmentRadio}" MinHeight="48" Margin="0,0,3,0"
+                             Checked="Preset_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Gentle" FontSize="12" FontWeight="SemiBold" TextAlignment="Center"/>
+                        <TextBlock Text="90%" FontSize="11" Opacity="0.75" TextAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="BalancedRadio" Grid.Column="1" GroupName="Preset" Tag="Balanced"
+                             Style="{StaticResource SegmentRadio}" MinHeight="48" Margin="3,0,3,0"
+                             Checked="Preset_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Balanced" FontSize="12" FontWeight="SemiBold" TextAlignment="Center"/>
+                        <TextBlock Text="85%" FontSize="11" Opacity="0.75" TextAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="AggressiveRadio" Grid.Column="2" GroupName="Preset" Tag="Aggressive"
+                             Style="{StaticResource SegmentRadio}" MinHeight="48" Margin="3,0,0,0"
+                             Checked="Preset_Checked">
+                    <StackPanel>
+                        <TextBlock Text="Aggressive" FontSize="12" FontWeight="SemiBold" TextAlignment="Center"/>
+                        <TextBlock Text="75%" FontSize="11" Opacity="0.75" TextAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+            </Grid>
+            <TextBlock x:Name="PresetHint" FontSize="12" Foreground="{StaticResource MutedBrush}"
+                       Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+
+            <!-- Custom values -->
+            <Button x:Name="CustomToggle" Style="{StaticResource TextButton}" Margin="0,14,0,0"
+                    HorizontalAlignment="Left" Padding="0,4" Click="CustomToggle_Click">
+                <StackPanel Orientation="Horizontal">
+                    <Path x:Name="Chevron" Data="M0,0 L4,4 L0,8" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" VerticalAlignment="Center"
+                          RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform>
+                            <RotateTransform x:Name="ChevronRotate" Angle="0"/>
+                        </Path.RenderTransform>
+                    </Path>
+                    <TextBlock Text="Custom values" Margin="8,0,0,0" FontWeight="Medium"/>
+                </StackPanel>
+            </Button>
+            <StackPanel x:Name="CustomPanel" Visibility="Collapsed" Margin="0,6,0,0">
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="56"/>
+                        <ColumnDefinition Width="32"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Clean at" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBox x:Name="ThresholdBox" Grid.Column="1" Width="56" MaxLength="2"
+                             Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}"
+                             Foreground="{StaticResource TextBrush}" CaretBrush="White"
+                             Padding="6,4" HorizontalContentAlignment="Right"
+                             PreviewTextInput="NumberBox_PreviewTextInput" TextChanged="CustomBox_TextChanged"/>
+                    <TextBlock Grid.Column="2" Text="%" FontSize="12" Foreground="#A0A0B2" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </Grid>
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="56"/>
+                        <ColumnDefinition Width="32"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Re-arm below" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBox x:Name="RecoveryBox" Grid.Column="1" Width="56" MaxLength="2"
+                             Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}"
+                             Foreground="{StaticResource TextBrush}" CaretBrush="White"
+                             Padding="6,4" HorizontalContentAlignment="Right"
+                             PreviewTextInput="NumberBox_PreviewTextInput" TextChanged="CustomBox_TextChanged"/>
+                    <TextBlock Grid.Column="2" Text="%" FontSize="12" Foreground="#A0A0B2" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </Grid>
+                <Grid Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="56"/>
+                        <ColumnDefinition Width="32"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Cooldown" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBox x:Name="CooldownBox" Grid.Column="1" Width="56" MaxLength="2"
+                             Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}"
+                             Foreground="{StaticResource TextBrush}" CaretBrush="White"
+                             Padding="6,4" HorizontalContentAlignment="Right"
+                             PreviewTextInput="NumberBox_PreviewTextInput" TextChanged="CustomBox_TextChanged"/>
+                    <TextBlock Grid.Column="2" Text="min" FontSize="12" Foreground="#A0A0B2" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                </Grid>
+            </StackPanel>
+
+            <!-- Footer -->
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="96"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Reset to defaults" Style="{StaticResource TextButton}"
+                        Click="Reset_Click"/>
+                <Button Grid.Column="2" Content="Done" Style="{StaticResource PrimaryButton}"
+                        Click="Done_Click"/>
+            </Grid>
+
+        </StackPanel>
+    </Border>
+</Window>

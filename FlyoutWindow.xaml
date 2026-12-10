@@ -1,0 +1,128 @@
+<Window x:Class="FreeRam2.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FreeRam"
+        Width="300"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        Foreground="{StaticResource TextBrush}"
+        Deactivated="Window_Deactivated"
+        KeyDown="Window_KeyDown"
+        SizeChanged="Window_SizeChanged"
+        ContentRendered="Window_ContentRendered">
+    <Border Background="{StaticResource BgBrush}"
+            BorderBrush="{StaticResource LineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="16"
+            Margin="8">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+        <StackPanel>
+
+            <!-- Header -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Viewbox Grid.Column="0" Width="18" Height="18" VerticalAlignment="Center">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="M13,2 L4,14 L11,14 L10,22 L19,10 L12,10 Z"
+                              Stroke="{StaticResource GreenBrush}" StrokeThickness="2"
+                              StrokeLineJoin="Round"/>
+                    </Canvas>
+                </Viewbox>
+                <TextBlock Grid.Column="1" Text="FreeRam" FontSize="14" FontWeight="SemiBold"
+                           Margin="8,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText" Grid.Column="3" Text="Active" FontSize="12"
+                           Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                <Ellipse x:Name="StatusDot" Grid.Column="4" Width="8" Height="8" Margin="8,0,0,0"
+                         Fill="{StaticResource GreenBrush}" VerticalAlignment="Center"/>
+                <Button Grid.Column="5" Style="{StaticResource SmallIconButton}" Margin="8,0,0,0"
+                        ToolTip="Advanced settings"
+                        AutomationProperties.Name="Advanced settings"
+                        Click="Advanced_Click">
+                    <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE713;"
+                               FontSize="14" Foreground="#A0A0B2"/>
+                </Button>
+            </Grid>
+
+            <!-- Memory card -->
+            <Border Margin="0,14,0,0"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="12">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="PercentText" Grid.Column="0" Text="0%" FontSize="36"
+                                   FontWeight="Bold" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Memory in use" FontSize="12" FontWeight="Medium"
+                                       HorizontalAlignment="Right"/>
+                            <TextBlock x:Name="UsageText" Text="" FontSize="12"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Margin="0,8,0,0" Height="6" CornerRadius="3"
+                            Background="{StaticResource LineBrush}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="FillColumn" Width="0*"/>
+                                <ColumnDefinition x:Name="RestColumn" Width="100*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="FillBar" Grid.Column="0" CornerRadius="3"
+                                    Background="{StaticResource GreenBrush}"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Clean button -->
+            <Button x:Name="CleanButton" Margin="0,14,0,0"
+                    Style="{StaticResource PrimaryButton}"
+                    Content="Free up RAM"
+                    Click="CleanButton_Click"/>
+
+            <!-- Auto-clean row -->
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Auto-clean" FontSize="13" FontWeight="Medium"
+                           VerticalAlignment="Center"/>
+                <ToggleButton x:Name="AutoToggle" Grid.Column="1"
+                              Style="{StaticResource ToggleSwitch}"
+                              Checked="AutoToggle_Changed"
+                              Unchecked="AutoToggle_Changed"/>
+            </Grid>
+
+            <!-- Footer -->
+            <Border Margin="0,14,0,0" Padding="0,10,0,0"
+                    BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0">
+                <TextBlock x:Name="FooterText" FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                           TextTrimming="CharacterEllipsis"/>
+            </Border>
+
+        </StackPanel>
+    </Border>
+</Window>
