@@ -1,34 +1,46 @@
 # FreeRam
 **You can download free ram? (maybe)**
 
-A lightweight tool that helps lower RAM usage when you need it the most. Rewritten from scratch in C# / WPF. Automatically frees up RAM by trimming background processes. Your active window (such as the game you're playing or the video editor) is always left alone.
+A tiny tray app that lowers RAM usage when you need it most. It frees memory by trimming background processes and always leaves your active window alone (the game you're playing, the video you're editing).
 
-Built for systems with less than 16GB RAM where memory gets eaten up by apps running in the background.
+Built for PCs with less than 16 GB of RAM, where background apps eat up memory.
 
 ## Installation
-Download `FreeRam.exe` from the [latest release](https://github.com/shanuflash/freeram/releases/latest) and run it.
+1. Download `FreeRam.exe` from the [latest release](https://github.com/shanuflash/freeram/releases/latest).
+2. Run it. There's no window: FreeRam goes straight to the system tray (near the clock, or under the `^` arrow).
 
 > Requires [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 ## Using it
-FreeRam lives in the system tray. Run it once and forget about it.
+Run it once and forget about it. It cleans automatically in the background.
 
-- **Click the tray icon** for a small panel: current RAM use, a **Free up RAM** button, and an **Auto-clean** switch.
-- **Right-click the tray icon** for: Free up RAM now, Auto-clean, Start with Windows, Advanced…, Exit.
-- Hover the icon to see current RAM use.
+- **Click the tray icon** for a small panel in the corner: RAM use, a **Free up RAM** button, an **Auto-clean** switch, and how much the last clean freed.
+- **Right-click the tray icon** for: Open FreeRam, Free up RAM now, Auto-clean, Start with Windows, Advanced…, Exit.
+- **Hover the icon** to see current RAM use.
 
-By default it cleans automatically when RAM hits 85%, then waits until usage drops below 70% (and at least 5 minutes) before cleaning again. Most people never need to change this. If you do, **Advanced…** has three presets (Gentle, Balanced, Aggressive) and custom values.
+### Settings
+The defaults suit most PCs: clean when RAM reaches 85%, then wait until it drops below 70% (and at least 5 minutes) before cleaning again.
+
+To change them, click the gear in the panel (or **Advanced…** in the menu):
+
+| Preset | Cleans at | Good for |
+|---|---|---|
+| Gentle | 90% | Only when memory is nearly full |
+| Balanced (default) | 85% | Most PCs |
+| Aggressive | 75% | 8 GB PCs |
+
+Custom values are under **Custom values** if you want exact numbers. Settings are saved to `%AppData%\FreeRam\settings.json`.
+
+### Start with Windows
+Tick **Start with Windows** in the right-click menu. FreeRam adds a Task Scheduler entry, so it starts at sign-in without an admin prompt, and it works on battery too.
+
+If you move `FreeRam.exe`, tick it again from the new location. To turn it off, untick it.
 
 ## How it works
-- Performs soft memory trim on background processes (SSD friendly)
-- Skips your active window, system processes, and small apps
-- Checks RAM every 2 seconds and shows how much memory each clean freed
-- Settings are saved to `%AppData%\FreeRam\settings.json`
-- "Start with Windows" uses a Task Scheduler entry, so there's no admin prompt at login
+- Soft-trims the memory of background processes (SSD friendly, no forced paging)
+- Skips your active window, critical system processes, and small apps (under 50 MB)
+- Checks RAM every 2 seconds
 
 ## Notes
-- Requires admin privileges
+- Requires admin privileges (Windows will ask when you start it manually)
 - Windows x64 only
-
-## Screenshots
-<img width="430" height="712" alt="image" src="https://github.com/user-attachments/assets/d3115072-fc4b-4423-9af7-3b84b5932e5c" />
